@@ -45,7 +45,7 @@ mongoose.connect(DB, {
   console.log(err);
 })
 
-const port = process.env.port || 8000;
+const port = process.env.PORT || process.env.port || 3001;   // the client connects to :3001
 
 httpServer.listen(port, () => {
   console.log(`App is running on port ${port}`)
@@ -261,7 +261,7 @@ io.on("connection", async (socket) => {
     const fileExtention = path.extname(data.file.name);
 
     // create a unique file name
-    const fileName = `${Date.now()}_${Math.floor.random() * 100000}${fileExtention}`;
+    const fileName = `${Date.now()}_${Math.floor(Math.random() * 100000)}${fileExtention}`;
 
     // upload the file
 
